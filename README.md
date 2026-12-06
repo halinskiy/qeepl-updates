@@ -1,86 +1,146 @@
-# Qeepl
+<p align="center">
+  <img src="docs/images/icon.png" width="112" height="112" alt="Qeepl app icon">
+</p>
 
-A zoomable macOS canvas for terminals, VS Code, browsers and notes, with remote
-terminals from another Mac and CLI/MCP control for agents working in the background.
+<h1 align="center">Qeepl</h1>
 
-## Download
+<p align="center">
+  An infinite canvas for terminals and notes on your Mac.<br>
+  Run many Claude Code and Codex agents side by side and see at a glance which one needs you.
+</p>
 
-- [Latest release](https://github.com/halinskiy/qeepl-updates/releases/latest)
-- Current release: [0.4.49 · build 103](https://github.com/halinskiy/qeepl-updates/releases/tag/v0.4.49)
-- [Download Qeepl 0.4.49 DMG](https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.49/Qeepl-0.4.49.dmg)
-- [Download Qeepl 0.4.49 ZIP](https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.49/Qeepl-0.4.49.zip)
+<p align="center">
+  <a href="https://github.com/halinskiy/qeepl-updates/releases/latest"><b>Download for Mac</b></a>
+</p>
 
-Open the DMG and drag Qeepl to Applications. The app and DMG are signed with
-Developer ID and notarized by Apple.
+<p align="center">
+  <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-111111?style=flat-square&logo=apple&logoColor=white">
+  <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple%20Silicon-M1%20and%20newer-111111?style=flat-square">
+  <img alt="Swift and AppKit" src="https://img.shields.io/badge/Swift-AppKit-F05138?style=flat-square&logo=swift&logoColor=white">
+  <a href="https://github.com/halinskiy/qeepl-updates/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/halinskiy/qeepl-updates?style=flat-square&label=release&color=2f6fdb"></a>
+</p>
 
-Installed copies download updates through Sparkle and show **Restart to Update**.
-An unattended Mac can install once its terminals are idle. The **Check for Updates…**
-menu command requests installation when the update is ready.
+<p align="center">
+  <img src="docs/images/canvas.webp" width="860" alt="The Qeepl canvas: Claude Code terminals, a note whose poll waits for an answer, and the question card in the bottom left corner">
+</p>
 
-## In 0.4.49
+This repository holds the signed builds of Qeepl and the feed its updates come from. The source code is private.
 
-- **Background blur slider:** 0% keeps the canvas clear; 100% fully covers the desktop behind it with a neutral frosted backdrop. The separate black-background mode and Transparent Background switch are gone.
-- **Font size slider:** right-click a terminal → Font Size, 8–72 pt. Remote mirrors send the setting to the host so both Macs keep matching text and geometry.
-- **Simpler menus:** removed the native Window menu and three terminal font commands from View. Cmd+Option+=/-/0 still adjust/reset font size, independently of keyboard layout.
+## Why Qeepl
 
-Settings persist. Old Off / Light / Medium / Strong blur preferences migrate to 0 / 25 / 55 / 85%.
-Ordinary background click-through and Option+drag canvas panning are unchanged.
+When several AI agents work at once, each one lives in its own terminal tab or window, and the hard part stops being the typing. It becomes knowing which agent has finished, which one is stuck on a question, and where its window went. Qeepl puts every terminal and note on one canvas that you pan and zoom like a map. Zoom out and you see all of your agents at once, zoom in and you are back in a normal terminal at full size.
 
-## In 0.4.48
+The terminals are real shells in a pty, and zooming never changes their columns and rows, so nothing reflows. They keep running when Qeepl quits, updates or crashes, and the next launch picks them up. Agents can use the canvas too: through the `qeeplctl` command and an MCP server they open terminals, write notes and ask you questions with options that you answer in one click.
 
-- Mouse tracking resets when an SSH connection or terminal application ends and control returns to the shell.
-- Remote mirrors receive the same reset; delayed pointer packets no longer type coordinates into the prompt. Running applications keep their mouse controls.
+## Features
 
-## In 0.4.47
+**Canvas**
 
-- **Find windows:** Cmd+F searches titles, including locked and remote windows. The
-  camera moves to each result and highlights the matching title text in yellow.
-  Enter / Shift+Enter moves between results; Escape closes search.
-- **Locked window opacity:** View → Locked Window Opacity adjusts visibility from
-  5% to 100%. The setting persists, and locked windows still let clicks pass through.
-- **Minimap status:** working terminals and terminals waiting for a reply are blue;
-  finished terminals are muted red; locked windows keep fine diagonal hatching.
-- **Remote file drop:** drag regular files onto a remote terminal. Qeepl copies them
-  to the host Mac, verifies their size and SHA-256, and pastes quoted paths into that
-  terminal without pressing Enter or replacing the clipboard.
-- **Codex restore:** explicit conversation IDs survive npm launcher wrappers.
-  Verified window-to-conversation bindings are stored separately from profiles;
-  restoration no longer guesses a conversation from transcript modification times.
-  The same checks apply when unlocking a frozen terminal.
+- Terminals and notes on one infinite canvas. Two fingers pan, a pinch or Command with scroll zooms, and a double tap with two fingers shows every window and then returns to 100%.
+- Windows sit in the cells of a grid and can be docked to each other. A docked group moves as one.
+- ⌘F finds a window by its title, ⌘\` flies to the next window and ⌘9 shows them all.
+- A minimap in the corner shows where you are among your windows. A click on it flies there.
+- A window you have not used for a while falls asleep into a still picture. A right click wakes it.
+- ⌘Z undoes moving and closing windows, and ⌘⇧T brings back the last closed one.
+- Profiles keep separate canvases that you switch between.
 
-Remote file drop requires **0.4.47 or later on both Macs**. Folders and symbolic links
-are not supported; a folder can be sent as an archive. Limits are 64 files, 1 GiB per
-file and 2 GiB per drop. A successful transfer means paths were delivered to the
-terminal, not that the program inside has processed the files.
+**Agents**
 
-For an old Codex window with only an unresolved `--last`, Qeepl restores the saved
-screen and a shell instead of choosing a conversation. Switching conversations with
-`/resume` inside a running Codex process is not yet reliably detected.
+- Claude Code and Codex run in real terminals. A chip in the title bar shows when an agent is done or needs you, and a red glow at the edge of the screen (View > Edge Glow) points toward the windows that wait.
+- Questions and permission prompts from Claude Code, and polls from your notes, gather in a deck in the bottom left corner. You answer with a click, without looking for the window.
+- ⌘N opens a terminal with your presets: Claude, Codex or any command, picked with a number key.
+- An optional simple view, turned on in Settings, shows the conversation of Claude Code or Codex as clean text with the tool steps folded, while the input box stays the real terminal.
+- Terminals survive Qeepl restarts, updates and crashes. After the Mac itself restarts, Claude Code windows come back with `claude --resume`.
 
-## Quick controls
+**Notes**
 
-- Cmd+N / Cmd+T: new terminal; Cmd+B: browser; File → Open VS Code…: editor.
-- Two-finger scroll: move the canvas. Option+scroll: scroll the window under the pointer.
-- Cmd+F: find a Qeepl window, including when VS Code has focus. Editor text search remains
-  available through its Edit → Find menu or command palette.
-- View → Background Blur: 0–100% frosted backdrop. View → Locked Window Opacity: 5–100% visibility.
-- Right-click a terminal → Font Size: 8–72 pt. Cmd+Option+=/- changes size;
-  Cmd+Option+0 restores 13 pt. For a selected remote mirror, the host applies the change.
-- Hold Cmd+Q for two seconds to quit; a white line at the bottom shows progress.
+- Notes sit on the canvas next to the terminals. A note is a task list that you and your agents share: the task an agent is working on shows a spinner and a time estimate, and finished tasks go to an archive sorted by date.
+- Every task has a field for your answer. Agents ask with polls, and the options sit right in the note, so one click answers.
+- Dock a note to a Claude Code terminal and the agent gets your answers from that note as soon as you send them.
+- Share a note as a web page that updates itself. Anyone with the link can read it and leave a comment. Sharing runs on your own Cloudflare account and is set up from Settings.
 
-## Release verification
+**Agents use the canvas too**
 
-Version 0.4.49 (build 103) passed a 178-test suite with zero failures and two skips.
-Checks include native offscreen slider rendering, saved settings and migration,
-keyboard routing, background coverage endpoints and the host/mirror font-grid round-trip.
-Desktop-composited blur was not manually checked in the user's running app.
+- Every Qeepl terminal has `qeeplctl` in its PATH, and `qeeplctl mcp` is an MCP server that Qeepl registers for Claude Code and Codex.
+- Through them agents open terminals and notes, read and type into other terminals, move and dock windows, and add tasks and polls. New windows open without moving your camera or taking your keyboard.
+- Qeepl installs a `qeepl` skill for Claude Code, so Claude can explain the app to someone who has just installed it.
 
-The app and DMG passed Apple notarization. All seven release-asset hashes and a
-freshly downloaded ZIP were verified, along with version/build metadata and the
-signed public Sparkle feed. Documentation-only updates do not replace the binaries.
+**Two Macs and your phone**
 
-## Update feed
+- Connect a second Mac in Settings and its terminals and notes appear on your canvas as live windows. What you type in them runs on that Mac, and notes sync both ways.
+- A Telegram bot that you create with `@BotFather` tells you when an agent waits while you are away from your Macs, and lets you answer from the chat.
 
-[Sparkle appcast](https://halinskiy.github.io/qeepl-updates/appcast.xml)
+## How it works
 
-This repository hosts the signed release artifacts and update feed on `gh-pages`.
+The canvas is one AppKit scroll view, and zoom is the magnification of the whole world. That is why a terminal keeps its columns and rows at any zoom. Window positions are world coordinates, saved per profile in `~/Library/Application Support/Qeepl/` next to the control socket that `qeeplctl` and the MCP server talk to.
+
+Every shell is started by Qeepl, but a copy of its pty goes to `qeeplctl pty-keeper`, a small process of its own. The kernel ends a shell only when the last copy closes, so quitting or updating Qeepl leaves the shells running, and the next launch takes them back with the output they wrote in between.
+
+Claude Code reports whether it is working, done or waiting through hooks that Qeepl adds to its settings. Claude Code and Codex also report it inside the terminal output, which is how this works over ssh as well.
+
+## What leaves your Mac
+
+| | What is sent | When |
+| --- | --- | --- |
+| Diagnostics | Crash reports, errors, counters and timings, the Mac model, the macOS version and the Mac's name. Never window titles, file paths, clipboard contents or keystrokes | Always, to Qeepl's own telemetry server |
+| Updates | A request for the update feed on GitHub Pages and the download from GitHub Releases | When Qeepl looks for a new version |
+| Your other Mac | Terminal output, what you type into its windows, notes | Only after you connect the Macs in Settings, directly between them |
+| Shared notes | The text of a shared note, comments and who is viewing it. While sharing is set up, a Mac you are using also tells your Worker once a minute that you are there, so the Telegram bot knows when you are away | Only for notes you share, to your own Cloudflare Worker |
+| Telegram | One line notices, and a screenshot of a window when you ask for one | Only if you set up the bot |
+| License | Your license key and an install ID | Only when you enter a license key |
+
+Your agents talk to their own providers directly: Qeepl runs them as ordinary programs and does not proxy that traffic.
+
+## Install
+
+Download the latest `Qeepl-<version>.dmg` from **[Releases](https://github.com/halinskiy/qeepl-updates/releases/latest)**, open it and move Qeepl to Applications. The app is signed with a Developer ID and notarized by Apple.
+
+Requirements: macOS 14 or later on an Apple Silicon Mac (M1 and newer). Claude Code and Codex are optional: Qeepl is a terminal app on its own, and any shell or command line tool runs in it.
+
+Qeepl updates itself. A new version installs after a short pause in your typing, and the terminals keep running through the restart.
+
+What changed in each version is in the app, under Help > What's New.
+
+## FAQ
+
+<details>
+<summary><b>Which agents does it work with?</b></summary>
+<br>
+Any command line agent runs in a Qeepl terminal as it would in any other terminal. Claude Code and Codex get more: Qeepl knows whether they are working, done or waiting, and the simple view can show their conversation as clean text. The questions of Claude Code also go to the deck in the corner.
+</details>
+
+<details>
+<summary><b>What happens to my terminals when Qeepl quits or updates?</b></summary>
+<br>
+They keep running. <code>qeeplctl pty-keeper</code> holds every shell while Qeepl is closed, and the next launch picks them up with their output. Closing a window is what ends its shell.
+</details>
+
+<details>
+<summary><b>Can I keep working in other apps under the canvas?</b></summary>
+<br>
+Yes, with the Empty background in Settings. The canvas is then fully transparent over your desktop: a click on an empty spot goes to the app below it, and Option with a click or a drag moves the canvas instead. With the Blur and Solid backgrounds the canvas keeps every click.
+</details>
+
+<details>
+<summary><b>Do I need two Macs?</b></summary>
+<br>
+No. One Mac is the usual case. A second Mac only adds its terminals and notes to your canvas.
+</details>
+
+<details>
+<summary><b>Is it free?</b></summary>
+<br>
+While Qeepl is in beta, every feature is open to everyone.
+</details>
+
+<details>
+<summary><b>Why only Apple Silicon and macOS?</b></summary>
+<br>
+Qeepl is a native AppKit app built for arm64 and macOS 14 or later. There is no Windows or Linux version.
+</details>
+
+## License
+
+Qeepl is free to download while it is in beta. The app is not open source, and this repository holds only its builds and update feed.
+
+Copyright (C) 2026 Kostiantyn Halynskyi. All rights reserved.
