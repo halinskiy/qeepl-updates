@@ -32,6 +32,14 @@ When several AI agents work at once, each one lives in its own terminal tab or w
 
 The terminals are real shells in a pty, and zooming never changes their columns and rows, so nothing reflows. They keep running when Qeepl quits, updates or crashes, and the next launch picks them up. Agents can use the canvas too: through the `qeeplctl` command and an MCP server they open terminals, write notes and ask you questions with options that you answer in one click.
 
+## See it work
+
+Claude, docked to a note, plans a change as tasks and works through them. The last task asks you to review the change: you answer from the card in the corner, and Claude commits. Shown at 2× speed.
+
+<p align="center">
+  <img src="docs/images/demo.webp" width="860" alt="A Claude Code terminal docked to a note plans a shipping rule as tasks, works through them, asks for a review in a poll, and commits after the answer from the question card">
+</p>
+
 ## Features
 
 **Canvas**
