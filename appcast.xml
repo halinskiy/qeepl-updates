@@ -3,6 +3,20 @@
     <channel>
         <title>Qeepl</title>
         <item>
+            <title>0.4.368</title>
+            <pubDate>Mon, 07 Dec 2026 04:39:44 +0400</pubDate>
+            <sparkle:version>422</sparkle:version>
+            <sparkle:shortVersionString>0.4.368</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.368/Qeepl-0.4.368.zip" length="6497726" type="application/octet-stream" sparkle:edSignature="yd6K7J9iXOqbtmHWhxyjAPDntGDBaDBT6As1ykQAXY9b6ONpWKRlIBmXk+jy/AbTEPj+JlSsLwwtvzFkM3UdBg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.368/Qeepl422-421.delta" sparkle:deltaFrom="421" length="487162" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="PKf0cbwa8oP7dajUqhf0ZU/ZobGlHYC12ojCrOKrGi3GMsieRpFsQXqWZDBa1dk/baZ8LZ9Cc+FUDSBDu849Dw=="/>
+                <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.368/Qeepl422-420.delta" sparkle:deltaFrom="420" length="566266" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="B69WgarwsWUpaNnv3LnXQPN7XwemKwdbpcDHsa2G8yjdO/HSdG3+mx9ZPREAdM48UJGHq5lW/005X17bYhtdDA=="/>
+                <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.368/Qeepl422-419.delta" sparkle:deltaFrom="419" length="576422" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="6xBT06e5is8Mb+ppGS5hT8bFlCFZvjvGD3Am9TGTkR0N7aTMZ3b2pW7gsKHsHyHGs7kgN6LexRakfo/5EOliAQ=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>0.4.367</title>
             <pubDate>Sun, 06 Dec 2026 20:57:18 +0400</pubDate>
             <sparkle:version>421</sparkle:version>
@@ -28,22 +42,6 @@
                 <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.366/Qeepl420-419.delta" sparkle:deltaFrom="419" length="349270" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="q1xFei4RJO8YxwdRVNyX2Sp9lhT7ivcFb9bsngAtdlAvFmmURj0e4hSHziQPuW1zdP8sBOy50Y8WSQ6T5JN1Aw=="/>
                 <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.366/Qeepl420-418.delta" sparkle:deltaFrom="418" length="545030" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="1/cVsq1l41Q6WNxiRoQwDwcs8DS+mR2R5p46DiFGEP+G0uRZP3QPp4VavZWdhT6+XWBqjJp1Hp/WZlAj18BZBQ=="/>
                 <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.366/Qeepl420-417.delta" sparkle:deltaFrom="417" length="567766" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="3u/QEPRLhdHeQbguem/OAVGqZV+YYu3tZr+mp16mj06XWs/kWUvDi3JE+kB7XJzC2az7N9O+XFTqC/23Gf6pDQ=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>0.4.365</title>
-            <pubDate>Sun, 06 Dec 2026 09:39:16 +0400</pubDate>
-            <sparkle:version>419</sparkle:version>
-            <sparkle:shortVersionString>0.4.365</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.365/Qeepl-0.4.365.zip" length="6482868" type="application/octet-stream" sparkle:edSignature="qmY8d6IWP2upgxJVsCnqyFdx6QnjcWNjdmaY3gJMFbcu4hFvDIfrt5h8U5Bt8Hzw7NTQT0G9PcMXYli3q6gVBw=="/>
-            <sparkle:deltas>
-                <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.365/Qeepl419-418.delta" sparkle:deltaFrom="418" length="509598" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="9pdbB3rH5MQjY+Bu6uqIWYBd2JE/zcr3KL43yi1c4EYUcWmPYyyYfnxXdXtI68v9Zx+0IOhsz+l16xKWsU/tBg=="/>
-                <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.365/Qeepl419-417.delta" sparkle:deltaFrom="417" length="542454" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="CqDp7/AZ4LA1Ffbu7j07TWmwCMtcQlgGzN/UYJlE/lRUIKO9XhhkLXVj64BRefoNw74EycqcU3xMBTb5Yjq0CQ=="/>
-                <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.365/Qeepl419-416.delta" sparkle:deltaFrom="416" length="558126" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="cWOtIKLaKOUHURrTyAjuyXFeLIDImHF6bzvqWloQe8FbGW6DlpjGJPBfKNXIyEopJXSWktaVC6Tm3UIdscM0Ag=="/>
-                <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.365/Qeepl419-415.delta" sparkle:deltaFrom="415" length="571402" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="9cHlbtW3mqFzOIK5maidMrYr5TUEoK5V4oiixzSgp/+PmZrdqgUOThUM8PaE375PgW1CDoDr/8hlpc6GlgdmCA=="/>
-                <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.365/Qeepl419-414.delta" sparkle:deltaFrom="414" length="640378" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="mAvEHIXr2QLfVd16rZRP66WySxnA67a4a0rjuwLxxwW5BCaj9MgTZu8L4xtcXRf3seliyVKiUXdroDBMKDLGCw=="/>
             </sparkle:deltas>
         </item>
     </channel>
