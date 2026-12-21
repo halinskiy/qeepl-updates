@@ -3,6 +3,18 @@
     <channel>
         <title>Qeepl</title>
         <item>
+            <title>0.4.481</title>
+            <pubDate>Mon, 21 Dec 2026 19:35:16 +0400</pubDate>
+            <sparkle:version>535</sparkle:version>
+            <sparkle:shortVersionString>0.4.481</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.481/Qeepl-0.4.481.zip" length="8446655" type="application/octet-stream" sparkle:edSignature="xMcX5BGkXtquXKcrZPJ5k6ODhr0I87QtSfyXph92MJ3EImVSIcxkk5kIMNCgcgQf3kDUpSKv5hsb5kjUmAfdDg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://github.com/halinskiy/qeepl-updates/releases/download/v0.4.481/Qeepl535-534.delta" sparkle:deltaFrom="534" length="490546" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976432" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="TA3EHL1LDzA0DaZjnTZaXwkPpd3XNoD5wK4Dl9Ajh4YjgqqW6be5Hqe+0h9XeqQ64E0MJWKDj7jSKaitQx9EAg=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>0.4.480</title>
             <pubDate>Mon, 21 Dec 2026 19:18:36 +0400</pubDate>
             <sparkle:version>534</sparkle:version>
