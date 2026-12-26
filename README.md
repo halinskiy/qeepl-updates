@@ -75,7 +75,7 @@ Claude, docked to a note, plans a change as tasks and works through them. The la
 
 **Two Macs and your phone**
 
-- Connect a second Mac in Settings and its terminals and notes appear on your canvas as live windows. What you type in them runs on that Mac, and notes sync both ways.
+- Connect a second Mac in Settings and its terminals and notes appear on your canvas as live windows. What you type in them runs on that Mac, and notes sync both ways. The two Macs pair once: both show the same 6-digit code, and after that they talk over an encrypted link with a key of their own.
 - A Telegram bot that you create with `@BotFather` tells you when an agent waits while you are away from your Macs, and lets you answer from the chat.
 
 ## How it works
@@ -92,7 +92,7 @@ Claude Code reports whether it is working, done or waiting through hooks that Qe
 | --- | --- | --- |
 | Diagnostics | Crash reports, errors, counters and timings, the Mac model, the macOS version and the Mac's name. Never window titles, file paths, clipboard contents or keystrokes | Always, to Qeepl's own telemetry server |
 | Updates | A request for the update feed on GitHub Pages and the download from GitHub Releases | When Qeepl looks for a new version |
-| Your other Mac | Terminal output, what you type into its windows, notes | Only after you connect the Macs in Settings, directly between them |
+| Your other Mac | Terminal output, what you type into its windows, notes | Only after you pair the Macs in Settings, directly between them over an encrypted link |
 | Shared notes | The text of a shared note, comments and who is viewing it. While sharing is set up, a Mac you are using also tells your Worker once a minute that you are there, so the Telegram bot knows when you are away | Only for notes you share, to your own Cloudflare Worker |
 | Telegram | One line notices, and a screenshot of a window when you ask for one | Only if you set up the bot |
 | License | Your license key and an install ID | Only when you enter a license key |
