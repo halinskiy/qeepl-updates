@@ -5,8 +5,8 @@
 <h1 align="center">Qeepl</h1>
 
 <p align="center">
-  An infinite canvas for terminals and notes on your Mac.<br>
-  Run many Claude Code and Codex agents side by side and see at a glance which one needs you.
+  <b>A native macOS terminal app for running multiple Claude Code and Codex agents in parallel on one infinite canvas.</b><br>
+  Terminals and task notes on a zoomable map. See which agent is working, done or waiting for you.
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
   <img src="docs/images/canvas.webp" width="860" alt="The Qeepl canvas: Claude Code terminals, a note whose poll waits for an answer, and the question card in the bottom left corner">
 </p>
 
-This repository holds the signed builds of Qeepl and the feed its updates come from. The source code is private.
+This repository holds the signed builds of Qeepl and the feed its updates come from. The source code is open under GPL-3.0: [github.com/halinskiy/qeepl](https://github.com/halinskiy/qeepl).
 
 ## Why Qeepl
 
@@ -149,6 +149,6 @@ Qeepl is a native AppKit app built for arm64 and macOS 14 or later. There is no 
 
 ## License
 
-Qeepl is free to download while it is in beta. The app is not open source, and this repository holds only its builds and update feed.
+Qeepl is free to download while it is in beta. The source code is at [github.com/halinskiy/qeepl](https://github.com/halinskiy/qeepl) (GPL-3.0); this repository holds the builds and the update feed.
 
 Copyright (C) 2026 Kostiantyn Halynskyi. All rights reserved.
